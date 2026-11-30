@@ -368,6 +368,29 @@
     document.getElementById('morebtn').textContent = `もっと見る（残り${list.length - shown}件）`;
   }
 
+
+  /* ---- 楽天アフィリエイト（SITE.rakuten.link が設定されているときだけ出す） ---- */
+  const PREF_SLUG = { '北海道': 'hokkaido', '青森県': 'aomori', '岩手県': 'iwate', '宮城県': 'miyagi', '秋田県': 'akita', '山形県': 'yamagata', '福島県': 'fukushima', '茨城県': 'ibaraki', '栃木県': 'tochigi', '群馬県': 'gunma', '埼玉県': 'saitama', '千葉県': 'chiba', '東京都': 'tokyo', '神奈川県': 'kanagawa', '新潟県': 'niigata', '富山県': 'toyama', '石川県': 'ishikawa', '福井県': 'fukui', '山梨県': 'yamanashi', '長野県': 'nagano', '岐阜県': 'gifu', '静岡県': 'shizuoka', '愛知県': 'aichi', '三重県': 'mie', '滋賀県': 'shiga', '京都府': 'kyoto', '大阪府': 'osaka', '兵庫県': 'hyogo', '奈良県': 'nara', '和歌山県': 'wakayama', '鳥取県': 'tottori', '島根県': 'shimane', '岡山県': 'okayama', '広島県': 'hiroshima', '山口県': 'yamaguchi', '徳島県': 'tokushima', '香川県': 'kagawa', '愛媛県': 'ehime', '高知県': 'kochi', '福岡県': 'fukuoka', '佐賀県': 'saga', '長崎県': 'nagasaki', '熊本県': 'kumamoto', '大分県': 'oita', '宮崎県': 'miyazaki', '鹿児島県': 'kagoshima', '沖縄県': 'okinawa' };
+  const rakuten = (() => {
+    const r = SITE.rakuten || {}, m = String(r.link || '').match(/hb\.afl\.rakuten\.co\.jp\/hgc\/([0-9a-f.]+)\//i);
+    if (!m) return null;
+    const ut = (String(r.link).match(/[?&]ut=([^&#]+)/) || [])[1];
+    const wrap = url => 'https://hb.afl.rakuten.co.jp/hgc/' + m[1] + '/?pc=' + encodeURIComponent(url) + '&m=' + encodeURIComponent(url) + '&link_type=hybrid_url' + (ut ? '&ut=' + ut : '');
+    return { goods: r.goods || {}, wrap };
+  })();
+  function prBand(c, a) {
+    if (!rakuten) return '';
+    const words = rakuten.goods[a.id] || [];
+    const goodsLinks = words.map(w => `<a class="pr-link" href="${esc(rakuten.wrap('https://search.rakuten.co.jp/search/mall/' + encodeURIComponent(w) + '/'))}" target="_blank" rel="noopener sponsored">${esc(w)} ↗</a>`).join('');
+    const slug = PREF_SLUG[c.prefecture];
+    const travel = slug ? `<a class="pr-link" href="${esc(rakuten.wrap('https://travel.rakuten.co.jp/yado/' + slug + '/'))}" target="_blank" rel="noopener sponsored">${esc(c.prefecture)}の宿を探す ↗</a>` : '';
+    if (!goodsLinks && !travel) return '';
+    const kind = (a.short || a.name || '動物').replace(/カフェ$/, '');
+    return band('b-cream pr-band', `<div class="pr-head"><span class="pr-label">広告（楽天アフィリエイト）</span><h2>あわせてチェック</h2></div><div class="pr-grid">
+      ${goodsLinks ? `<div class="pr-card"><h3>${esc(kind)}のグッズを楽天市場で探す</h3><p>家でも${esc(kind)}と過ごしたい人に。検索結果ページが開きます。</p><div class="pr-links">${goodsLinks}</div></div>` : ''}
+      ${travel ? `<div class="pr-card"><h3>遠出するなら楽天トラベル</h3><p>${esc(c.prefecture)}の宿の一覧ページが開きます。泊まりがけで動物カフェめぐりをする人に。</p><div class="pr-links">${travel}</div></div>` : ''}
+    </div>`);
+  }
   /* ---- detail ---- */
   function jsonLd(c) {
     const o = { '@context': 'https://schema.org', '@type': 'CafeOrCoffeeShop', name: c.name };
@@ -415,6 +438,7 @@
       <div class="meta">確認日：${val(c.checked)}</div>${tagsOf(c)}
       ${has(c.description) ? `<p class="lead">${esc(c.description)}</p>` : ''}
       <table class="info">${rows}</table></div></section>`)
+      + prBand(c, a)
       + band('b-mint', `${sechead('同じ動物の店', 'Similar')}<div class="grid">${sims.length ? sims.map(card).join('') : '<div class="empty">まだ登録がありません。</div>'}</div>`)
       + (prefs.length ? band('b-cream', `${sechead('同じ都道府県の店', 'Nearby', `<span class="sub">${esc(c.prefecture)}</span>`)}<div class="grid">${prefs.map(card).join('')}</div>`) : ''));
     const btn = document.getElementById('copybtn'); let timer;
@@ -444,6 +468,7 @@
       <div class="box"><p>修正依頼は GitHub の Issues で受け付けています（GitHub のアカウントが必要です）。店名と、どこがどう違うかを書いてください。</p><p><a class="btn" href="https://github.com/pon524/animal-cafe-portal/issues/new?title=%E6%8E%B2%E8%BC%89%E5%86%85%E5%AE%B9%E3%81%AE%E4%BF%AE%E6%AD%A3%E4%BE%9D%E9%A0%BC&amp;body=%E5%BA%97%E5%90%8D%EF%BC%9A%0A%E7%9B%B4%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84%E3%81%A8%E3%81%93%E3%82%8D%EF%BC%9A%0A%E6%AD%A3%E3%81%97%E3%81%84%E6%83%85%E5%A0%B1%E3%81%8C%E5%88%86%E3%81%8B%E3%82%8B%E5%85%AC%E5%BC%8F%E3%83%9A%E3%83%BC%E3%82%B8%EF%BC%9A%0A" target="_blank" rel="noopener">修正を依頼する</a></p><p class="note">店の運営者の方も、同じ窓口から掲載の取り下げや追加をお知らせください。</p></div>
       <h2>広告について</h2>
       <p>このサイトは Google AdSense の広告を表示しています。Google などの第三者配信事業者は Cookie を使い、過去の閲覧内容にもとづいた広告を出すことがあります。パーソナライズ広告は <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google の広告設定</a> で無効にできます。広告の仕組みは <a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener">Google のポリシーと規約</a> をご覧ください。</p>
+      ${rakuten ? '<p>また、楽天アフィリエイトに参加しています。店のページにある「あわせてチェック」の枠は広告で、リンク先で買い物や宿の予約があると、このサイトに紹介料が入ることがあります。各店とは無関係で、店の紹介内容には影響しません。</p>' : ''}
       <p>このサイト自身は、お気に入りの保存にブラウザの localStorage を使うだけで、個人を特定する情報は集めていません。</p>
       <h2>免責</h2>
       ${SITE.disclaimer ? `<p>${esc(SITE.disclaimer)}</p>` : ''}
