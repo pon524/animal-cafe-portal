@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""data/ をまとめて site/data.js を書き出す。標準ライブラリのみ。
-使い方: python3 tools/build.py [--with-sample]
-ファイル名が _ で始まる cafes/*.json は --with-sample のときだけ含める。"""
-import json, os, re, sys
+"""data/ をまとめて site/data.js を書き出し、node があれば tools/prerender.js で静的ページ
+（site/cafe/<id>/ ・ site/animal/<id>/ ・ site/animal/<id>/<都道府県>/ ・ site/pref/<都道府県>/）と sitemap.xml を作る。
+使い方: python3 tools/build.py [--with-sample] [--no-prerender]
+ファイル名が _ で始まる cafes/*.json は --with-sample のときだけ含める。
+node が無いときは静的ページを作らず、JS だけで動く旧形式（cafe.html?id=…）の sitemap を書く。"""
+import json, os, re, shutil, subprocess, sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -50,15 +52,40 @@ out = ROOT / "site/data.js"
 dump = lambda o: json.dumps(o, ensure_ascii=False, indent=1)
 out.write_text(
     "/* build.py が生成。手で編集しない */\n"
-    f"window.BASE_URL = {json.dumps(BASE_URL.rstrip('/'))};\nwindow.CLEAN_URLS = {json.dumps(CLEAN_URLS)};\nwindow.SITE = {dump(site)};\nwindow.ANIMALS = {dump(animals)};\nwindow.CAFES = {dump(cafes)};\n",
+    f"window.BASE_URL = {json.dumps(BASE_URL.rstrip('/'))};\nwindow.CLEAN_URLS = {json.dumps(CLEAN_URLS)};\nwindow.STATIC_PAGES = false;\nwindow.SITE = {dump(site)};\nwindow.ANIMALS = {dump(animals)};\nwindow.CAFES = {dump(cafes)};\n",
     encoding="utf-8")
 print(f"wrote {out} : {len(animals)} animals, {len(cafes)} cafes" + (" (with sample)" if with_sample else ""))
 
-# robots.txt と sitemap.xml
+# 静的ページ（検索エンジン向け）。node があるときだけ。失敗しても JS 版のサイトは動く
 base = BASE_URL.rstrip("/")
+prerendered = False
+node = shutil.which("node")
+if "--no-prerender" not in sys.argv and node:
+    env = dict(os.environ, PRERENDER_BASE=base, PRERENDER_CLEAN="1" if CLEAN_URLS else "")
+    r = subprocess.run([node, str(ROOT / "tools/prerender.js")], env=env, capture_output=True, text=True)
+    if r.returncode == 0:
+        prerendered = True
+        print(r.stdout.strip())
+        out.write_text(out.read_text(encoding="utf-8").replace("window.STATIC_PAGES = false;", "window.STATIC_PAGES = true;", 1), encoding="utf-8")
+    else:
+        print("warn: prerender failed, falling back to JS-only pages\n" + r.stderr.strip(), file=sys.stderr)
+elif "--no-prerender" not in sys.argv:
+    print("warn: node not found, static pages skipped (JS-only)", file=sys.stderr)
+if not prerendered:
+    for d in ("cafe", "animal", "pref"):
+        shutil.rmtree(ROOT / "site" / d, ignore_errors=True)
+    for name in ("index.html", "about.html"):  # 前回の build が入れた中身を空に戻す
+        p = ROOT / "site" / name
+        t = re.sub(r"<!--app-->[\s\S]*?<!--/app-->", '<!--app--><div id="app"></div><!--/app-->', p.read_text(encoding="utf-8"))
+        t = re.sub(r"<!--ld-->[\s\S]*?<!--/ld-->", "<!--ld--><!--/ld-->", t)
+        p.write_text(t, encoding="utf-8")
+
+# robots.txt と sitemap.xml（sitemap は prerender が作らなかったときだけ旧形式で作る）
 robots = "User-agent: *\nAllow: /\n"
 sm = ROOT / "site/sitemap.xml"
-if base:
+if base and prerendered:
+    robots += f"Sitemap: {base}/sitemap.xml\n"
+elif base:
     paths = ["index.html", "about.html"] + [f"animal.html?animal={a['id']}" for a in animals] + [f"cafe.html?id={quote(c['id'])}" for c in cafes]
     lastmod = site.get("updated", "")
     esc = lambda u: u.replace("&", "&amp;")

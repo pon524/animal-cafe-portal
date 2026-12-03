@@ -1,9 +1,10 @@
 # site/ （どうぶつカフェ図鑑 静的サイト）
 
 - 開き方：`site/index.html` をブラウザで直接開く（file:// で動く）。または `python3 -m http.server 8765 --directory site` → http://localhost:8765/
-- build：リポジトリ直下で `python3 tools/build.py`。`data/` から `site/data.js`、`site/robots.txt`（、BASE_URL 設定時は `site/sitemap.xml`）を書き出す。データを直したら必ず再実行。
+- build：リポジトリ直下で `python3 tools/build.py`。`data/` から `site/data.js`、`site/robots.txt` を書き出し、node があれば `tools/prerender.js` で静的ページ（`cafe/<店id>/`、`animal/<動物id>/`、`animal/<動物id>/<都道府県>/`、`pref/<都道府県>/`。git には入れない）と、BASE_URL 設定時は `site/sitemap.xml` を作る。トップと about は `<!--app-->…<!--/app-->` の間に中身が入る。データを直したら必ず再実行。`--no-prerender` で静的ページ抜き。
+- 画面の部品（カード・詳細・見出し・title/description・JSON-LD）は `js/render.js`。ブラウザと prerender の両方が使うので、見た目を直すときはここだけ直す。`js/app.js` はブラウザ側の動き（検索・絞り込み・お気に入り・head の書き換え・旧URLの転送）。
 - `_` で始まる `data/cafes/_*.json`（ダミー）は本番 build では無視。動作確認は `python3 tools/build.py --with-sample`。
-- ページ：`index.html`（トップ）／`animal.html?animal=cat`（動物別）／`cafe.html?id=…`（詳細）／`about.html`（このサイトについて）／`404.html`／お気に入りは `index.html?fav=1`
+- ページ：`/`（トップ）／`/animal/cat/`（動物別）／`/animal/cat/tokyo/`（動物×都道府県）／`/pref/tokyo/`（都道府県）／`/cafe/<店id>/`（詳細）／`about.html`／`404.html`／お気に入りは `/?fav=1`。旧URL（`animal.html?animal=cat`、`cafe.html?id=…`）は JS が新URLへ転送。file:// で開いたときは静的ページを使わず旧URLのまま動く
 - 一覧の機能：検索、絞り込みピル（動物・都道府県・料金・特徴）、都道府県チップ（件数付き横スクロール）、並び替え（おすすめ／料金が安い順／名前順）、24件ずつ「もっと見る」。条件は URL（q, animal, pref, price, feat, sort）に反映。
 - 詳細の機能：料金・予約バッジ、地図リンク（Google マップ検索）、URLコピー、同じ動物／同じ都道府県の店、JSON-LD。title / description / OGP は JS が各ページに入れる（HTML にも既定値あり）。
 - ファイル：`css/style.css`、`js/app.js`（全ページ共通）、`img/pixel/<動物id>.png`（AI生成のドット絵。無ければ `img/<動物id>.svg` の旧イラストに自動で戻る。`_sample.png` は見本）、`img/favicon.svg`、`img/ogp.svg`・`img/ogp.png`、`data.js`（生成物・手で編集しない）

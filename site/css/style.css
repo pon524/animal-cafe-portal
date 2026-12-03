@@ -252,3 +252,17 @@ table.info{width:100%;border-collapse:separate;border-spacing:0;background:#fff;
 .pr-links{display:flex;flex-wrap:wrap;gap:8px}
 .pr-link{display:inline-flex;align-items:center;border-radius:999px;border:1.5px solid var(--coral-d);background:#fff;color:var(--coral-d);padding:7px 14px;font-size:13px;font-weight:700;transition:background .15s,color .15s,transform .15s}
 .pr-link:hover{background:var(--coral-d);color:#fff;transform:scale(1.03)}
+
+/* 都道府県・動物のリンクの列（静的ページの入口。見た目はチップと同じ） */
+.pref-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+a.chip{display:inline-flex;align-items:center;line-height:1.6}
+.animal-head .pref-links .chip{font-size:12px;padding:3px 12px}
+.pref-back{margin:12px 0 0;font-size:13px;font-weight:700}
+.pref-back a{color:var(--teal-d);text-decoration:underline;text-underline-offset:4px}
+.pref-sec{padding-top:36px;padding-bottom:40px}
+.pref-sec .pref-links{margin-top:0}
+
+/* 見出しが長い都道府県ページ（「東京都の動物カフェ」など）：狭い画面では絵を上に置き、文字を少し小さくして途中で折れないようにする */
+.animal-head h1{overflow-wrap:anywhere}
+.animal-head.long h1{font-size:clamp(24px,4.2vw,36px);letter-spacing:.02em}
+@media(max-width:560px){.animal-head.long{flex-direction:column;align-items:flex-start;gap:12px}.animal-head.long .apx{width:72px;height:72px}}
