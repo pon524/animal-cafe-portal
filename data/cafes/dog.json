@@ -3703,5 +3703,87 @@
     "image": null,
     "checked": "2026-11-07",
     "source_note": "公式 https://www.hogokencafe.com/shop の店舗案内（住所・営業時間・定休日）と /staff の施設利用料990円（1ドリンク付き）で確認。990円は公式サイト共通の表記で店舗別の料金表記はなし。展示の動物取扱業の有効期限表記が2026年9月30日で過ぎているが、公式ブログは2026-11-03まで更新されている（更新表記が未反映の可能性）。最寄り駅の記載なし／検品⑥（2026-11-07）アクセスは公式サイトに無く、公式サイトから案内されている運営の公式X（@WanWanWan8611）の投稿で確認"
+  },
+  {
+    "id": "okayama-dog-mofuchiru-kojima",
+    "name": "大型犬ふれあいカフェ もふちる",
+    "animals": [
+      "dog"
+    ],
+    "prefecture": "岡山県",
+    "area": "倉敷市児島",
+    "address": "岡山県倉敷市児島下の町9丁目17-12",
+    "access": "JR児島駅から下電バス王子ヶ岳線「西明石」下車 徒歩約8分（敷地内に駐車場あり）",
+    "url": "https://mofuchiru.com/",
+    "price": "平日1時間 大人2,000円・子ども1,000円／土日祝・大型連休1時間 大人2,500円・子ども1,500円（税込）。2時間・3時間制、延長30分あり",
+    "price_level": 2,
+    "hours": "平日11:00〜17:00／土日祝11:00〜18:00（1時間ごとの枠）",
+    "closed": "不定休",
+    "reservation": "推奨",
+    "features": [
+      "ふれあいOK",
+      "貸切可",
+      "子ども可"
+    ],
+    "description": "岡山市から倉敷市児島へ2026年11月8日に移転した、大型犬とふれあえるカフェだ。1時間ごとの枠制で、予約なしでも空きがあれば入れる。3歳未満は入れず、小学生までは保護者同伴で昼間の時間帯に限られる。",
+    "image": null,
+    "checked": "2026-12-03",
+    "source_note": "公式 https://mofuchiru.com/ で2026-12-03に確認（新住所・料金・時間割・予約案内を掲載。お知らせ「11月8日（日）倉敷市児島に移転オープン！」は11-06付で、開店後の追記は公式に無い。移転日を過ぎており、料金表・予約受付は新住所で稼働中）。頭数・犬種は公式に記載なし"
+  },
+  {
+    "id": "nagano-dog-anella-cafe-matsumoto",
+    "name": "ANELLA CAFE 松本店",
+    "animals": [
+      "dog",
+      "cat"
+    ],
+    "prefecture": "長野県",
+    "area": "松本市出川",
+    "address": "長野県松本市出川2-16-2 リバティ出川1F",
+    "access": "JR篠ノ井線 南松本駅から徒歩11分",
+    "url": "https://wan-time.jp/store/anella-cafe-matsumoto/",
+    "price": "一般30分1,000円（延長15分400円）、小学生30分500円（延長15分200円）、未就学児無料（シニア・障がい者割は30分500円）",
+    "price_level": 2,
+    "hours": "平日11:00〜17:00／土日祝12:00〜18:00",
+    "closed": "年中無休",
+    "reservation": "不要",
+    "features": [
+      "保護動物",
+      "複数の動物",
+      "ふれあいOK",
+      "子ども可"
+    ],
+    "description": "2026年11月13日に開いた、保護犬・保護猫とふれあえるカフェだ。南松本駅から徒歩11分で、駐車場がある。他の系列店と違い、平日が昼前から、土日祝が昼からの営業になっている。",
+    "image": null,
+    "checked": "2026-12-03",
+    "source_note": "店舗ページ https://wan-time.jp/store/anella-cafe-matsumoto/ で確認。開店日は公式お知らせ https://wan-time.jp/news/ （10-18付『11/13オープン』）。公式FAQ https://wan-time.jp/faq/ に「各施設予約不要」の記載あり。犬猫それぞれの頭数は公式ページに記載なし"
+  },
+  {
+    "id": "shizuoka-dog-anella-cafe-numazuhara",
+    "name": "ANELLA CAFE 沼津原店",
+    "animals": [
+      "dog",
+      "cat"
+    ],
+    "prefecture": "静岡県",
+    "area": "沼津市大塚",
+    "address": "静岡県沼津市大塚280-1",
+    "access": "JR東海道本線 原駅から徒歩15分",
+    "url": "https://wan-time.jp/store/anella-cafe-numazuhara/",
+    "price": "一般30分1,000円（延長15分400円）、小学生30分500円（延長15分200円）、未就学児無料（シニア・障がい者割は30分500円）",
+    "price_level": 2,
+    "hours": "平日12:00〜18:00／土日祝11:00〜18:00",
+    "closed": "年中無休",
+    "reservation": "不要",
+    "features": [
+      "保護動物",
+      "複数の動物",
+      "ふれあいOK",
+      "子ども可"
+    ],
+    "description": "2026年11月28日に開いた、沼津市大塚の保護犬・保護猫ふれあいカフェだ。原駅から徒歩15分で、駐車場がある。犬と猫の両方がいて、在籍は日々入れ替わる。",
+    "image": null,
+    "checked": "2026-12-03",
+    "source_note": "店舗ページ https://wan-time.jp/store/anella-cafe-numazuhara/ で確認。開店日は公式お知らせ https://wan-time.jp/news/ （11-18付『11/28オープン』）。公式FAQ https://wan-time.jp/faq/ に「各施設予約不要」の記載あり。犬猫それぞれの頭数は公式ページに記載なし"
   }
 ]

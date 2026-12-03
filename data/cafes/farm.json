@@ -732,5 +732,31 @@
     "image": null,
     "checked": "2026-11-06",
     "source_note": "公式 https://pspo.jp/pigcafe/ で料金・営業時間・予約（事前予約をおすすめ）・住所（動物取扱業の表示は2026-06-12登録）を確認。2026-07オープンの運営会社プレスリリースとも一致。定休日・最寄駅の記載なし。1歳未満は入店不可"
+  },
+  {
+    "id": "kanagawa-farm-mipig-cafe-kamakura",
+    "name": "mipig cafe 鎌倉店",
+    "animals": [
+      "farm"
+    ],
+    "prefecture": "神奈川県",
+    "area": "鎌倉市・小町",
+    "address": "神奈川県鎌倉市小町2-10-3 小鳩ビル",
+    "access": "公式ページに記載なし（来店前に確認を）",
+    "url": "https://mipig.cafe/locations/kamakura/",
+    "price": "平日25分2,200円・55分3,400円／土日祝25分2,500円・55分3,900円、学生25分1,760円、未就学児25分1,100円。個室プランは25分ごとに+880円",
+    "price_level": 4,
+    "hours": "10:00〜19:00",
+    "closed": "公式ページに記載なし（予約枠で確認）",
+    "reservation": "必須",
+    "features": [
+      "ふれあいOK",
+      "子ども可",
+      "予約制"
+    ],
+    "description": "小町通りにある、2026年11月18日開店のマイクロブタのカフェだ。25分と55分の時間枠があり、予約はWEBのみで電話は受け付けない。個室プランもあり、少人数でゆっくりブタと過ごしたい人向けだ。",
+    "image": null,
+    "checked": "2026-12-03",
+    "source_note": "公式 https://mipig.cafe/locations/kamakura/ で住所・営業時間・料金・予約を確認（店舗一覧 https://mipig.cafe/locations/ に掲載）。開店日は紹介記事 https://www.haveagood-holiday.com/en/articles/mipig-cafe-kamakura-komachi-opening-2026 （2026-11-18）。頭数は記載なし"
   }
 ]
